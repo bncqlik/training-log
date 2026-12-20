@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Evan's jump program</title>
+<style>
+:root{--bg:#F6F3EA;--card:#ffffff;--ink:#12233D;--mut:#4b5563;--line:#d6d0c2;--navy:#12233D;--on-navy:#ffffff;--jump:#C2410C;--str:#0F766E;--core:#1E3A8A;--ok:#15803d;--soft:#FDEBDD}
+@media (prefers-color-scheme:dark){:root{--bg:#0E1626;--card:#17233A;--ink:#F3F4F6;--mut:#B6BDC9;--line:#2C3A55;--navy:#0A1220;--on-navy:#ffffff;--jump:#F97316;--str:#2DD4BF;--core:#93C5FD;--ok:#4ADE80;--soft:#2A2230}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding-bottom:calc(90px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button{font:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:900px;margin:0 auto;padding:0 16px}
+</style>
+</head>
+<body>
+<header style="background:var(--navy);color:var(--on-navy);padding:calc(18px + env(safe-area-inset-top)) 0 18px">
+<div class="wrap">
+<div style="font-size:12px;font-weight:700;letter-spacing:1.5px;color:#FDBA74">3 DAYS A WEEK · 3 WEEKS</div>
+<h1 style="margin:4px 0 0;font-size:30px;line-height:1.1;font-weight:900">Evan's jump program</h1>
+<div id="sync" style="font-size:12px;margin-top:6px;color:#D1D5DB"></div>
+</div>
+</header>
+
+<main class="wrap" style="padding-top:16px">
+<style>
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg button{flex:1;min-width:84px;min-height:48px;border:1.5px solid var(--line);background:var(--card);border-radius:12px;font-weight:700;font-size:16px}
+.seg button[aria-pressed="true"]{background:var(--navy);color:var(--on-navy);border-color:var(--navy)}
+.lbl{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--mut);margin:14px 0 6px}
+.bar{height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--ok);width:0;transition:width .25s}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.ex{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.ex.done{border-color:var(--ok)}
+.top{display:flex;gap:12px;align-items:flex-start}
+.num{width:32px;height:32px;border-radius:50%;background:var(--navy);color:var(--on-navy);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;flex:none}
+.done .num{background:var(--ok);color:#06210f}
+.nm{font-weight:800;font-size:16px;line-height:1.25}
+.cue{font-size:14px;color:var(--mut);margin-top:2px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;color:#fff}
+.tag.jump{background:#C2410C}.tag.str{background:#0F766E}.tag.core{background:#1E3A8A}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dose{font-weight:900;font-size:22px;line-height:1}
+.dose small{display:block;font-weight:600;font-size:12px;color:var(--mut);margin-top:3px}
+.sets{display:flex;gap:10px}
+.sets button{width:56px;height:56px;border-radius:50%;border:2.5px solid var(--navy);background:transparent;font-weight:800;font-size:16px;color:var(--ink)}
+.sets button[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#06210f}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px}
+select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px;width:100%;min-height:44px}
+.rec{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.cell{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px;text-align:left;min-height:96px;display:flex;flex-direction:column;gap:6px;width:100%}
+.cell b{font-size:15px}.cell span{font-size:13px;color:var(--mut)}
+.cell.full{border-color:var(--ok)}
+#rest{position:fixed;left:0;right:0;bottom:0;background:var(--navy);color:#fff;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:none;align-items:center;justify-content:space-between;gap:12px;z-index:5}
+#rest.on{display:flex}
+#rest button{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid #fff;background:transparent;color:#fff;font-weight:700}
+#rest .t{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums}
+</style>
+
+<div class="lbl">VIEW</div>
+<div class="seg" id="views"></div>
+<div id="pick">
+<div class="lbl">WEEK</div>
+<div class="seg" id="weeks"></div>
+<div class="lbl">DAY</div>
+<div class="seg" id="days"></div>
+</div>
+
+<section id="today" style="margin-top:16px"></section>
+<section id="records" style="margin-top:16px" hidden></section>
+</main>
+
+<div id="rest" role="status" aria-live="polite"><div><div style="font-size:12px;font-weight:700;letter-spacing:1px">REST</div><div class="t" id="rt">1:30</div></div><div style="display:flex;gap:8px"><button id="r60" type="button">60 s</button><button id="r90" type="button">90 s</button><button id="rskip" type="button">Skip</button></div></div>
+
+<script>
+var DAYS = [
+ {name:"Day 1 · Strength and jumps", items:[
+  ["sq","Deep or wide squat + 10 jumps","Heels down, chest tall. Jump out of the deep squat.","jump",3,"10","squats, then 10 jumps"],
+  ["fl","Forward or back lunges","Front knee over the foot, torso tall.","str",3,"8","per leg"],
+  ["sl","Side or cross-back lunges","Sit back into the hip, other leg straight.","str",3,"8","per leg"],
+  ["j1","Single-leg jumps: floor to weight or small box","Land on the same leg and hold 1 sec.","jump",3,"10–12","per leg"],
+  ["bg","Bulgarian split squat, ending in a jump","3 sec down, drive up and jump. Weight optional.","jump",3,"8","per leg"],
+  ["j2","Single-leg jumps: weight to weight","Quick contact, land on the same leg.","jump",3,"10–12","per leg"],
+  ["j3","Single-leg jump from a 90° seat","No rocking. Drive up, hold the landing.","jump",3,"8","per leg"],
+  ["su","Single-leg step-up with body twist","Drive the knee up, rotate over the lead leg.","str",3,"8","per leg"],
+  ["sj","Step-up jump","Push off the step leg, land softly on the box.","jump",3,"8","per leg"],
+  ["cp","Copenhagen side raise","Straight body line, slow lift and lower.","core",3,"6","per leg"],
+  ["lr","One-leg raise (core)","Low back stays on the floor.","core",3,"10–12","per leg"]]},
+ {name:"Day 2 · Up and forward", items:[
+  ["a","Drop, then jump forward onto a second box","Step off, land on both feet, jump up onto box 2.","jump",3,"5","each set"],
+  ["bj","Box jump up, step down","Land softly on the whole foot, then step down.","jump",3,"5","each set"],
+  ["dbj","Drop, then broad jump for distance","Land, then jump forward as far as you can. Hold the landing.","jump",3,"5","each set"],
+  ["hh","Low hurdle hops, two legs","Quick contacts, stay tall.","jump",3,"6","each set"],
+  ["sp","Alternating split jumps","Switch legs in the air, soft landing.","jump",3,"6","per leg"],
+  ["fh","Single-leg forward hops, stick the last one","Hop forward, hold the final landing 1 sec.","jump",3,"5","per leg"]]},
+ {name:"Day 3 · Sideways and one leg", items:[
+  ["b","Drop, then move sideways, right and left","Land on both feet, move sideways about 1 m, hold 1 sec.","jump",3,"5","per side"],
+  ["c","Drop, then jump sideways into a box","Land, then jump sideways up onto box 2.","jump",3,"5","per side"],
+  ["d","One-leg variations","Same drops on one leg: forward, sideways, onto a box.","jump",3,"5","per leg"],
+  ["lb","Lateral bounds (skater jumps)","Stick each landing for 1 sec.","jump",3,"5","per side"],
+  ["lh","Lateral hurdle hops","Quick, small, same rhythm both ways.","jump",3,"6","per side"],
+  ["ap","Two-step approach jump for height","Two steps, jump off both feet, land soft.","jump",3,"5","each set"]]}
+];
+var LABEL = {jump:"Jump", str:"Strength", core:"Core"};
+var st = {week:1, day:0, view:"today", logs:{}, rest:90};
+var db = null, dbReady = false, timers = {}, dirtyWhileEditing = false, restLeft = 0, restTick = null;
+
+function el(tag, props, kids){
+  var e = document.createElement(tag);
+  if (props) for (var k in props){
+    if (k === "text") e.textContent = props[k];
+    else if (k === "class") e.className = props[k];
+    else if (k.slice(0,2) === "on") e.addEventListener(k.slice(2), props[k]);
+    else e.setAttribute(k, props[k]);
+  }
+  (kids||[]).forEach(function(c){ if (c) e.appendChild(c); });
+  return e;
+}
+function key(w, d){ return "w" + w + "d" + (d+1); }
+function getLog(w, d){
+  var k = key(w, d);
+  if (!st.logs[k]) st.logs[k] = {done:{}, pain:"", note:"", at:0};
+  var l = st.logs[k];
+  if (!l.done) l.done = {};
+  return l;
+}
+function dayTotal(d){ return DAYS[d].items.reduce(function(a,x){ return a + x[4]; }, 0); }
+function dayDone(w, d){
+  var l = getLog(w, d), n = 0;
+  DAYS[d].items.forEach(function(x){ var a = l.done[x[0]] || []; for (var i=0;i<x[4];i++) if (a[i]) n++; });
+  return n;
+}
+function lsGet(){ try { return JSON.parse(localStorage.getItem("evan_log_v2") || "{}"); } catch(e){ return {}; } }
+function lsSet(){ try { localStorage.setItem("evan_log_v2", JSON.stringify(st.logs)); } catch(e){} }
+function pref(){ try { var p = JSON.parse(localStorage.getItem("evan_pref_v1") || "{}"); if (p.week) st.week = p.week; if (p.day !== undefined) st.day = p.day; if (p.rest) st.rest = p.rest; } catch(e){} }
+function savePref(){ try { localStorage.setItem("evan_pref_v1", JSON.stringify({week:st.week, day:st.day, rest:st.rest})); } catch(e){} }
+
+function save(w, d){
+  var k = key(w, d), l = getLog(w, d);
+  l.at = Date.now();
+  lsSet();
+  if (!db) return;
+  clearTimeout(timers[k]);
+  timers[k] = setTimeout(function(){
+    timers[k] = null;
+    var copy = JSON.parse(JSON.stringify(l));
+    try {
+      var pr = db.doc("log/" + k).set(copy);
+      if (pr && pr.then) pr.then(function(){ setSync("Saved " + new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"})); }, function(){ setSync("Could not save online. Saved on this device only."); });
+    } catch(e){ setSync("Could not save online. Saved on this device only."); }
+  }, 500);
+}
+function setSync(t){ document.getElementById("sync").textContent = t; }
+
+function toggleSet(w, d, id, i){
+  var l = getLog(w, d), a = l.done[id] || [];
+  a[i] = a[i] ? 0 : 1;
+  l.done[id] = a;
+  save(w, d);
+  if (a[i]) startRest();
+  render();
+}
+
+function startRest(){
+  restLeft = st.rest;
+  var box = document.getElementById("rest");
+  box.classList.add("on");
+  clearInterval(restTick);
+  showRest();
+  restTick = setInterval(function(){
+    restLeft--;
+    showRest();
+    if (restLeft <= 0){ clearInterval(restTick); box.classList.remove("on"); try { navigator.vibrate && navigator.vibrate(200); } catch(e){} }
+  }, 1000);
+}
+function showRest(){
+  var m = Math.floor(Math.max(restLeft,0) / 60), s = Math.max(restLeft,0) % 60;
+  document.getElementById("rt").textContent = m + ":" + (s < 10 ? "0" : "") + s;
+}
+
+function segButtons(host, labels, current, onPick){
+  host.textContent = "";
+  labels.forEach(function(t, i){
+    host.appendChild(el("button", {type:"button", text:t, "aria-pressed": String(current === i), onclick:function(){ onPick(i); }}));
+  });
+}
+
+function render(){
+  segButtons(document.getElementById("views"), ["Workout", "Records"], st.view === "today" ? 0 : 1, function(i){ st.view = i === 0 ? "today" : "records"; render(); });
+  document.getElementById("pick").hidden = st.view !== "today";
+  segButtons(document.getElementById("weeks"), ["Week 1","Week 2","Week 3"], st.week - 1, function(i){ st.week = i + 1; savePref(); render(); });
+  segButtons(document.getElementById("days"), ["Day 1","Day 2","Day 3"], st.day, function(i){ st.day = i; savePref(); render(); });
+  document.getElementById("today").hidden = st.view !== "today";
+  document.getElementById("records").hidden = st.view !== "records";
+  if (st.view === "today") renderToday(); else renderRecords();
+  document.getElementById("r60").setAttribute("aria-pressed", String(st.rest === 60));
+  document.getElementById("r90").setAttribute("aria-pressed", String(st.rest === 90));
+}
+
+function renderToday(){
+  var host = document.getElementById("today"), d = st.day, w = st.week, day = DAYS[d], l = getLog(w, d);
+  host.textContent = "";
+  var done = dayDone(w, d), total = dayTotal(d);
+  var head = el("div", {class:"card"}, [
+    el("div", {class:"row"}, [el("div", {class:"nm", text:"Week " + w + " · " + day.name}), el("b", {text: done + " / " + total + " sets"})]),
+    el("div", {class:"bar", style:"margin-top:10px"}, [el("i", {style:"width:" + Math.round(done/total*100) + "%"})])
+  ]);
+  if (done === total) head.appendChild(el("div", {style:"margin-top:10px;font-weight:800;color:var(--ok)", text:"Day complete. Great work, Evan."}));
+  host.appendChild(head);
+  var grid = el("div", {class:"grid", style:"margin-top:12px"});
+  day.items.forEach(function(x, idx){
+    var id = x[0], n = x[4], a = l.done[id] || [], cnt = 0;
+    for (var i=0;i<n;i++) if (a[i]) cnt++;
+    var sets = el("div", {class:"sets"});
+    for (var s=0;s<n;s++){
+      (function(s){
+        sets.appendChild(el("button", {type:"button", text:String(s+1), "aria-pressed": String(!!a[s]), "aria-label":"Set " + (s+1) + " of " + x[1], onclick:function(){ toggleSet(w, d, id, s); }}));
+      })(s);
+    }
+    grid.appendChild(el("div", {class:"ex" + (cnt === n ? " done" : "")}, [
+      el("div", {class:"top"}, [
+        el("div", {class:"num", text:String(idx+1)}),
+        el("div", {style:"flex:1;min-width:0"}, [el("div", {class:"nm", text:x[1]}), el("div", {class:"cue", text:x[2]})])
+      ]),
+      el("div", {class:"row"}, [
+        el("div", {class:"dose"}, [document.createTextNode(n + " × " + x[5]), el("small", {text:x[6]})]),
+        el("span", {class:"tag " + x[3], text:LABEL[x[3]]})
+      ]),
+      sets
+    ]));
+  });
+  host.appendChild(grid);
+  var pain = el("select", {id:"pain", "aria-label":"Soreness the next morning", onchange:function(e){ l.pain = e.target.value; save(w, d); }});
+  pain.appendChild(el("option", {value:"", text:"Not filled in"}));
+  for (var p=0;p<=10;p++){ var o = el("option", {value:String(p), text:p + (p===0 ? " (none)" : p===10 ? " (worst)" : "")}); if (String(p) === String(l.pain)) o.selected = true; pain.appendChild(o); }
+  var note = el("textarea", {id:"note", rows:"3", placeholder:"Notes: how it felt, weights used, box height…", "aria-label":"Notes for this day", oninput:function(e){ l.note = e.target.value; save(w, d); }});
+  note.value = l.note || "";
+  host.appendChild(el("div", {class:"card", style:"margin-top:12px"}, [
+    el("div", {class:"nm", text:"After the session"}),
+    el("div", {class:"lbl", text:"SORENESS NEXT MORNING (0–10)"}), pain,
+    el("div", {class:"lbl", text:"NOTES"}), note,
+    el("div", {class:"cue", style:"margin-top:8px", text:"Pain above 2 in a knee, heel, hip or back: stop and rest."})
+  ]));
+}
+
+function renderRecords(){
+  var host = document.getElementById("records");
+  host.textContent = "";
+  var allDone = 0, allTotal = 0, full = 0;
+  for (var w=1; w<=3; w++) for (var d=0; d<3; d++){ var a = dayDone(w,d), t = dayTotal(d); allDone += a; allTotal += t; if (a === t) full++; }
+  host.appendChild(el("div", {class:"card"}, [
+    el("div", {class:"row"}, [el("div", {class:"nm", text:"All 3 weeks"}), el("b", {text: full + " of 9 days done"})]),
+    el("div", {class:"bar", style:"margin:10px 0 6px"}, [el("i", {style:"width:" + Math.round(allDone/allTotal*100) + "%"})]),
+    el("div", {class:"cue", text: allDone + " of " + allTotal + " sets ticked"})
+  ]));
+  for (var w2=1; w2<=3; w2++){
+    var wDone = 0, wTot = 0;
+    for (var dd=0; dd<3; dd++){ wDone += dayDone(w2,dd); wTot += dayTotal(dd); }
+    host.appendChild(el("div", {class:"lbl", text:"WEEK " + w2 + " · " + wDone + " / " + wTot + " SETS"}));
+    var rec = el("div", {class:"rec"});
+    for (var d2=0; d2<3; d2++){
+      (function(w3, d3){
+        var a = dayDone(w3, d3), t = dayTotal(d3), l = getLog(w3, d3);
+        var sub = l.pain !== "" && l.pain !== undefined ? "Sore " + l.pain + "/10" : (l.at ? "Saved" : "Not started");
+        rec.appendChild(el("button", {type:"button", class:"cell" + (a === t ? " full" : ""), onclick:function(){ st.week = w3; st.day = d3; st.view = "today"; savePref(); render(); window.scrollTo(0,0); }}, [
+          el("b", {text:"Day " + (d3+1)}),
+          el("span", {text: a + " / " + t + " sets"}),
+          el("div", {class:"bar"}, [el("i", {style:"width:" + Math.round(a/t*100) + "%"})]),
+          el("span", {text: sub}),
+          l.note ? el("span", {text:"Has a note"}) : null
+        ]));
+      })(w2, d2);
+    }
+    host.appendChild(rec);
+  }
+  host.appendChild(exportBox());
+  host.appendChild(resetBox());
+}
+
+function exportBox(){
+  var out = el("textarea", {rows:"6", readonly:"readonly", "aria-label":"Records as text", hidden:"hidden"});
+  var inp = el("textarea", {rows:"4", placeholder:"Paste exported records here", "aria-label":"Paste records to import", hidden:"hidden"});
+  var msg = el("div", {class:"cue", style:"margin-top:8px", role:"status"});
+  var bExp = el("button", {type:"button", class:"cell", style:"min-height:48px;text-align:center;align-items:center", text:"Export records"});
+  var bImp = el("button", {type:"button", class:"cell", style:"min-height:48px;text-align:center;align-items:center", text:"Import records"});
+  bExp.addEventListener("click", function(){
+    var data = {app:"jump-program", version:1, exportedAt:new Date().toISOString(), logs:st.logs};
+    out.value = JSON.stringify(data, null, 1);
+    out.hidden = false;
+    out.select();
+    msg.textContent = "Select all and copy. Save it in the repository under records/.";
+    try { if (navigator.clipboard) navigator.clipboard.writeText(out.value).then(function(){ msg.textContent = "Copied. Save it in the repository under records/."; }, function(){}); } catch(e){}
+  });
+  bImp.addEventListener("click", function(){
+    if (inp.hidden){ inp.hidden = false; msg.textContent = "Paste the records, then tap Import again. This replaces what is on this device."; return; }
+    try {
+      var data = JSON.parse(inp.value), logs = {};
+      if (!data || typeof data.logs !== "object") throw new Error("bad");
+      Object.keys(data.logs).forEach(function(k){
+        if (!/^w[1-3]d[1-3]$/.test(k)) return;
+        var v = data.logs[k] || {}, done = {};
+        Object.keys(v.done || {}).forEach(function(id){ if (/^[a-z0-9]{1,4}$/.test(id) && Array.isArray(v.done[id])) done[id] = v.done[id].slice(0,3).map(function(x){ return x ? 1 : 0; }); });
+        logs[k] = {done:done, pain:(v.pain === "" || v.pain === undefined) ? "" : String(v.pain).slice(0,2), note:String(v.note || "").slice(0,1000), at:Number(v.at) || 0};
+      });
+      st.logs = logs; lsSet(); inp.value = ""; inp.hidden = true; render();
+    } catch(e){ msg.textContent = "That text is not a valid export."; }
+  });
+  return el("div", {style:"margin-top:18px;display:grid;gap:10px"}, [
+    el("div", {class:"lbl", text:"HISTORY"}),
+    el("div", {class:"rec", style:"grid-template-columns:1fr 1fr"}, [bExp, bImp]),
+    out, inp, msg
+  ]);
+}
+
+function resetBox(){
+  var armed = false;
+  var btn = el("button", {type:"button", class:"cell", style:"min-height:48px;margin-top:18px;text-align:center;align-items:center;border-color:var(--jump)", text:"Reset all records"});
+  btn.addEventListener("click", function(){
+    if (!armed){ armed = true; btn.textContent = "Tap again to erase all ticks, soreness and notes"; setTimeout(function(){ armed = false; btn.textContent = "Reset all records"; }, 5000); return; }
+    st.logs = {};
+    lsSet();
+    setSync("All records erased.");
+    render();
+  });
+  return btn;
+}
+
+document.getElementById("r60").addEventListener("click", function(){ st.rest = 60; savePref(); render(); });
+document.getElementById("r90").addEventListener("click", function(){ st.rest = 90; savePref(); render(); });
+document.getElementById("rskip").addEventListener("click", function(){ clearInterval(restTick); document.getElementById("rest").classList.remove("on"); });
+document.addEventListener("focusout", function(){ if (dirtyWhileEditing){ dirtyWhileEditing = false; render(); } });
+
+pref();
+st.logs = lsGet();
+setSync("Saved on this device.");
+render();
+
+(async function(){
+  var gotData = false;
+  var t = setTimeout(function(){ if (!gotData) setSync("Offline mode: saved on this device only."); }, 10000);
+  try {
+    var c = window.claude && await window.claude.use("db");
+    if (!c){ setSync("Saved on this device only."); return; }
+    db = c;
+    db.collection("log").onSnapshot(function(snap){
+      gotData = true; clearTimeout(t);
+      snap.docs.forEach(function(doc){
+        if (timers[doc.id]) return;
+        var v = doc.data();
+        st.logs[doc.id] = {done: v.done || {}, pain: v.pain === undefined ? "" : v.pain, note: v.note || "", at: v.at || 0};
+      });
+      lsSet();
+      setSync("Synced online.");
+      var ae = document.activeElement;
+      if (ae && (ae.tagName === "TEXTAREA" || ae.tagName === "SELECT")) dirtyWhileEditing = true; else render();
+    }, function(){ setSync("Could not sync. Saved on this device only."); });
+  } catch(e){ setSync("Saved on this device only."); }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+{
+  "program": "Jump program",
+  "weeks": 3,
+  "daysPerWeek": 3,
+  "days": [
+    {
+      "day": 1,
+      "name": "Strength and jumps",
+      "exercises": [
+        {
+          "id": "sq",
+          "name": "Deep or wide squat + 10 jumps",
+          "cue": "Heels down, chest tall. Jump out of the deep squat.",
+          "type": "jump",
+          "sets": 3,
+          "reps": "10",
+          "unit": "squats, then 10 jumps"
+        },
+        {
+          "id": "fl",
+          "name": "Forward or back lunges",
+          "cue": "Front knee over the foot, torso tall.",
+          "type": "str",
+          "sets": 3,
+          "reps": "8",
+          "unit": "per leg"
+        },
+        {
+          "id": "sl",
+          "name": "Side or cross-back lunges",
+          "cue": "Sit back into the hip, other leg straight.",
+          "type": "str",
+          "sets": 3,
+          "reps": "8",
+          "unit": "per leg"
+        },
+        {
+          "id": "j1",
+          "name": "Single-leg jumps: floor to weight or small box",
+          "cue": "Land on the same leg and hold 1 sec.",
+          "type": "jump",
+          "sets": 3,
+          "reps": "10–12",
+          "unit": "per leg"
+        },
+        {
+          "id": "bg",
+          "name": "Bulgarian split squat, ending in a jump",
+          "cue": "3 sec down, drive up and jump. Weight optional.",
+          "type": "jump",
+          "sets": 3,
+          "reps": "8",
+          "unit": "per leg"
+        },
+        {
+          "id": "j2",
+          "name": "Single-leg jumps: weight to weight",
+          "cue": "Quick contact, land on the same leg.",
+          "type": "jump",
+          "sets": 3,
+          "reps": "10–12",
+          "unit": "per leg"
+        },
+        {
+          "id": "j3",
+          "name": "Single-leg jump from a 90° seat",
+          "cue": "No rocking. Drive up, hold the landing.",
+          "type": "jump",
+          "sets": 3,
+          "reps": "8",
+          "unit": "per leg"
+        },
+        {
+          "id": "su",
+          "name": "Single-leg step-up with body twist",
+          "cue": "Drive the knee up, rotate over the lead leg.",
+          "type": "str",
+          "sets": 3,
+          "reps": "8",
+          "unit": "per leg"
+        },
+        {
+          "id": "sj",
+          "name": "Step-up jump",
+          "cue": "Push off the step leg, land softly on the box.",
+          "type": "jump",
+          "sets": 3,
+          "reps": "8",
+          "unit": "per leg"
+        },
+        {
+          "id": "cp",
+          "name": "Copenhagen side raise",
+          "cue": "Straight body line, slow lift and lower.",
+          "type": "core",
+          "sets": 3,
+          "reps": "6",
+          "unit": "per leg"
+        },
+        {
+          "id": "lr",
+          "name": "One-leg raise (core)",
+          "cue": "Low back stays on the floor.",
+          "type": "core",
+          "sets": 3,
+          "reps": "10–12",
+          "unit": "per leg"
+        }
+      ]
+    },
+    {
+      "day": 2,
+      "name": "Up and forward",
+      "exercises": [
+        {
+          "id": "a",
+          "name": "Drop, then jump forward onto a second box",
+          "cue": "Step off, land on both feet, jump up onto box 2.",
+          "type": "jump",
+          "sets": 3,
+          "reps": "5",
+          "unit": "each set"
+        },
+        {
+          "id": "bj",
+          "name": "Box jump up, step down",
+          "cue": "Land softly on the whole foot, then step down.",
+          "type": "jump",
+          "sets": 3,
+          "reps": "5",
+          "unit": "each set"
+        },
+        {
+          "id": "dbj",
+          "name": "Drop, then broad jump for distance",
+          "cue": "Land, then jump forward as far as you can. Hold the landing.",
+          "type": "jump",
+          "sets": 3,
+          "reps": "5",
+          "unit": "each set"
+        },
+        {
+          "id": "hh",
+          "name": "Low hurdle hops, two legs",
+          "cue": "Quick contacts, stay tall.",
+          "type": "jump",
+          "sets": 3,
+          "reps": "6",
+          "unit": "each set"
+        },
+        {
+          "id": "sp",
+          "name": "Alternating split jumps",
+          "cue": "Switch legs in the air, soft landing.",
+          "type": "jump",
+          "sets": 3,
+          "reps": "6",
+          "unit": "per leg"
+        },
+        {
+          "id": "fh",
+          "name": "Single-leg forward hops, stick the last one",
+          "cue": "Hop forward, hold the final landing 1 sec.",
+          "type": "jump",
+          "sets": 3,
+          "reps": "5",
+          "unit": "per leg"
+        }
+      ]
+    },
+    {
+      "day": 3,
+      "name": "Sideways and one leg",
+      "exercises": [
+        {
+          "id": "b",
+          "name": "Drop, then move sideways, right and left",
+          "cue": "Land on both feet, move sideways about 1 m, hold 1 sec.",
+          "type": "jump",
+          "sets": 3,
+          "reps": "5",
+          "unit": "per side"
+        },
+        {
+          "id": "c",
+          "name": "Drop, then jump sideways into a box",
+          "cue": "Land, then jump sideways up onto box 2.",
+          "type": "jump",
+          "sets": 3,
+          "reps": "5",
+          "unit": "per side"
+        },
+        {
+          "id": "d",
+          "name": "One-leg variations",
+          "cue": "Same drops on one leg: forward, sideways, onto a box.",
+          "type": "jump",
+          "sets": 3,
+          "reps": "5",
+          "unit": "per leg"
+        },
+        {
+          "id": "lb",
+          "name": "Lateral bounds (skater jumps)",
+          "cue": "Stick each landing for 1 sec.",
+          "type": "jump",
+          "sets": 3,
+          "reps": "5",
+          "unit": "per side"
+        },
+        {
+          "id": "lh",
+          "name": "Lateral hurdle hops",
+          "cue": "Quick, small, same rhythm both ways.",
+          "type": "jump",
+          "sets": 3,
+          "reps": "6",
+          "unit": "per side"
+        },
+        {
+          "id": "ap",
+          "name": "Two-step approach jump for height",
+          "cue": "Two steps, jump off both feet, land soft.",
+          "type": "jump",
+          "sets": 3,
+          "reps": "5",
+          "unit": "each set"
+        }
+      ]
+    }
+  ]
+}
